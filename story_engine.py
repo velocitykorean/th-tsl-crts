@@ -244,6 +244,7 @@ def repair_and_extract_turns(content, speaker="male", name=None):
 
 def _clean_thumb_phrase(value, fallback):
     value = re.sub(r"[^A-Za-z0-9 &'\-]", "", (value or "").upper()).strip()
+    value = re.sub(r"\b(TESLA|NIETZSCHE|FREUD|MARX)S\b", r"\1'S", value)
     value = re.sub(r"\s+", " ", value)
     if not value:
         return fallback
