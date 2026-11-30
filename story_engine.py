@@ -551,7 +551,7 @@ def generate_story(
             ep_num,
             past_topics,
             curriculum,
-            topic=topic,
+            topic=topic if full_attempt == 0 else None,
             exclude_topics=attempted_topics,
         )
         attempted_topics.append(plan["topic"])
