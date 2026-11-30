@@ -36,11 +36,11 @@ SUBTITLE_FONT_SIZE = 48
 # Audio Spectrum Visualizer (Directly below single-line subtitle with generous breathing gap)
 VIS_CENTER_X = 1360
 VIS_BASE_Y = 675
-VIS_NUM_BARS = 24
-VIS_BAR_WIDTH = 10
-VIS_BAR_SPACING = 8
-VIS_MIN_HEIGHT = 4
-VIS_MAX_HEIGHT = 50
+VIS_NUM_BARS = 28
+VIS_BAR_WIDTH = 5
+VIS_BAR_SPACING = 6
+VIS_MIN_HEIGHT = 3
+VIS_MAX_HEIGHT = 44
 VIS_COLOR = (245, 197, 66, 240)  # Luminous Antique Gold
 
 # Voiceover Engine & Model Selection

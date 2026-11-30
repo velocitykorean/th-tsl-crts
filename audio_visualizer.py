@@ -90,13 +90,18 @@ class AudioSpectrumVisualizer:
 
         total_w = self.num_bars * self.bar_width + (self.num_bars - 1) * self.bar_spacing
         start_x = self.center_x - (total_w // 2)
+        end_x = start_x + total_w
 
-        # Floating equalizer bars directly below subtitle (no bounding box)
+        # A single clean baseline anchors the waveform; no floating capsules.
+        draw.line([(start_x - 18, self.base_y), (end_x + 18, self.base_y)], fill=(198, 158, 60, 110), width=2)
+
         for b in range(self.num_bars):
             bh = int(h_vals[b])
             bx = start_x + b * (self.bar_width + self.bar_spacing)
             by_top = self.base_y - (bh // 2)
             by_bot = self.base_y + (bh // 2)
-            # Subtle drop shadow for crisp visibility
-            draw.rounded_rectangle([(bx - 1, by_top - 1), (bx + self.bar_width + 1, by_bot + 1)], radius=4, fill=(0, 0, 0, 160))
-            draw.rounded_rectangle([(bx, by_top), (bx + self.bar_width, by_bot)], radius=4, fill=self.color)
+            draw.rounded_rectangle(
+                [(bx, by_top), (bx + self.bar_width, by_bot)],
+                radius=2,
+                fill=self.color,
+            )

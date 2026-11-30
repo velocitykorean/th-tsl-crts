@@ -65,15 +65,16 @@ def _build_static_overlay(logo_img, font_brand, font_path):
     brand_box = draw.textbbox((0, 0), config.CHANNEL_NAME, font=font_brand)
     brand_w = brand_box[2] - brand_box[0]
     pill_x = logo_x + logo_size + 22
+    pill_right = pill_x + brand_w + 66
     draw.rounded_rectangle(
-        [(pill_x, 52), (pill_x + brand_w + 38, 108)],
+        [(pill_x, 52), (pill_right, 108)],
         radius=28,
         fill=(12, 14, 22, 225),
         outline=(198, 158, 60, 215),
         width=2,
     )
     draw.ellipse([(pill_x + 16, 73), (pill_x + 30, 87)], fill=(245, 183, 52))
-    draw.text((pill_x + 40, 66), config.CHANNEL_NAME, fill=(250, 247, 238), font=font_brand)
+    draw.text((pill_x + 42, 66), config.CHANNEL_NAME, fill=(250, 247, 238), font=font_brand)
 
     # Footer divider + tagline
     draw.line([(0, 1025), (width, 1025)], fill=(46, 48, 58), width=2)
@@ -327,8 +328,6 @@ def render_podcast_video(
         ratio = min(1.0, t_sec / max(1.0, total_audio_sec))
         draw.line([(0, 1025), (int(width * ratio), 1025)], fill=(218, 165, 32), width=4)
 
-        _draw_chapter_label(draw, frame_img, chapters, t_sec, font_path)
-
         while active_chunk_idx < num_chunks - 1 and t_sec >= single_line_chunks[active_chunk_idx + 1]["start"]:
             active_chunk_idx += 1
 
@@ -344,8 +343,6 @@ def render_podcast_video(
                 draw.text((wm["x"] + 3, wm["y"] + 3), wm["word"], fill=(0, 0, 0, 240), font=font_quote)
                 draw.text((wm["x"] - 1, wm["y"] - 1), wm["word"], fill=(10, 12, 18, 200), font=font_quote)
                 draw.text((wm["x"], wm["y"]), wm["word"], fill=color, font=font_quote)
-
-        _draw_intro_card(frame_img, draw, t_sec, title_text, ep_number, font_path)
 
         raw_bgr = np.array(frame_img.convert("RGB"))[:, :, ::-1].tobytes()
         pipe.stdin.write(raw_bgr)
