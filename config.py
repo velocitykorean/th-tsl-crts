@@ -125,3 +125,8 @@ YOUTUBE_CATEGORY_ID = "27"
 YOUTUBE_UPLOAD_DAYS = list(range(7))
 ENABLE_KEN_BURNS = True
 THUMBNAIL_CENTER_X = 1355
+
+
+# Word-level subtitle alignment (Whisper forced alignment on the finished audio)
+USE_WHISPER_ALIGNMENT = True
+WHISPER_MODEL = "base.en"
