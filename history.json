@@ -12,18 +12,6 @@
     "handle": "@TheTeslaCurrents"
   },
   {
-    "episode": 1,
-    "topic": "If You Only Knew the Magnificence of 3, 6, and 9: The Cosmic Geometry of Energy",
-    "date": "2026-10-24T17:29:13.424318",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep1_20261024_171845.mp4",
-    "thumbnail_file": "thumb_ep1_20261024_171845.jpg",
-    "metadata_file": "metadata_ep1_20261024_171845.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
     "episode": 2,
     "topic": "The War of the Currents: Alternating Current and the Electrification of the Modern World",
     "date": "2026-10-25T17:52:22.785278",
@@ -32,30 +20,6 @@
     "video_file": "tesla_ep2_20261025_173320.mp4",
     "thumbnail_file": "thumb_ep2_20261025_173320.jpg",
     "metadata_file": "metadata_ep2_20261025_173320.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
-    "episode": 2,
-    "topic": "The War of the Currents: Alternating Current and the Electrification of the Modern World",
-    "date": "2026-10-25T17:52:22.785278",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep2_20261025_173320.mp4",
-    "thumbnail_file": "thumb_ep2_20261025_173320.jpg",
-    "metadata_file": "metadata_ep2_20261025_173320.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
-    "episode": 3,
-    "topic": "Wireless Power and Wardenclyffe: The Tragedy of Free Global Energy",
-    "date": "2026-10-26T20:09:34.755274",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep3_20261026_195002.mp4",
-    "thumbnail_file": "thumb_ep3_20261026_195002.jpg",
-    "metadata_file": "metadata_ep3_20261026_195002.json",
     "channel": "THE TESLA CURRENTS",
     "handle": "@TheTeslaCurrents"
   },
@@ -85,30 +49,6 @@
     "handle": "@TheTeslaCurrents"
   },
   {
-    "episode": 4,
-    "topic": "The Mystery of the Luminous Aether: Beyond Einstein and Modern Physics",
-    "date": "2026-10-27T19:38:26.970688",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep4_20261027_191948.mp4",
-    "thumbnail_file": "thumb_ep4_20261027_191948.jpg",
-    "metadata_file": "metadata_ep4_20261027_191948.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
-    "episode": 5,
-    "topic": "The Solitary Mind: Hyperphantasia, Celibacy, and the Burden of Prophetic Genius",
-    "date": "2026-10-28T19:45:07.365601",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep5_20261028_192546.mp4",
-    "thumbnail_file": "thumb_ep5_20261028_192546.jpg",
-    "metadata_file": "metadata_ep5_20261028_192546.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
     "episode": 5,
     "topic": "The Solitary Mind: Hyperphantasia, Celibacy, and the Burden of Prophetic Genius",
     "date": "2026-10-28T19:45:07.365601",
@@ -130,30 +70,6 @@
     "video_file": "tesla_ep6_20261029_192915.mp4",
     "thumbnail_file": "thumb_ep6_20261029_192915.jpg",
     "metadata_file": "metadata_ep6_20261029_192915.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
-    "episode": 6,
-    "topic": "Resonance and Vibration: The Power to Move the Earth",
-    "date": "2026-10-29T19:44:59.216812",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep6_20261029_192915.mp4",
-    "thumbnail_file": "thumb_ep6_20261029_192915.jpg",
-    "metadata_file": "metadata_ep6_20261029_192915.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
-    "episode": 7,
-    "topic": "Signals from the Cosmos: The Colorado Springs Lightning Experiments",
-    "date": "2026-10-30T19:25:26.541871",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep7_20261030_190627.mp4",
-    "thumbnail_file": "thumb_ep7_20261030_190627.jpg",
-    "metadata_file": "metadata_ep7_20261030_190627.json",
     "channel": "THE TESLA CURRENTS",
     "handle": "@TheTeslaCurrents"
   },
@@ -183,31 +99,6 @@
     "handle": "@TheTeslaCurrents"
   },
   {
-    "episode": 8,
-    "topic": "The Promethean Tragedy: Forgotten in Room 3327 and the Redemption of Time",
-    "date": "2026-10-31T18:42:59.521981",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep8_20261031_182425.mp4",
-    "thumbnail_file": "thumb_ep8_20261031_182425.jpg",
-    "metadata_file": "metadata_ep8_20261031_182425.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
-    "episode": 9,
-    "topic": "The Philadelphia Experiment: Tesla, Invisibility, and the Myth of the Vanished Ship",
-    "dialogue_hash": "551b45fc7122a29dd60fcff8e89f05265c5fde2bacc5aafc4b4d1712b8628459",
-    "date": "2026-10-31T23:15:23.092384",
-    "duration_sec": 870.98,
-    "duration_min": 14.52,
-    "video_file": "tesla_ep9_20261031_230105.mp4",
-    "thumbnail_file": "thumb_ep9_20261031_230105.jpg",
-    "metadata_file": "metadata_ep9_20261031_230105.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
     "episode": 9,
     "topic": "The Philadelphia Experiment: Tesla, Invisibility, and the Myth of the Vanished Ship",
     "dialogue_hash": "551b45fc7122a29dd60fcff8e89f05265c5fde2bacc5aafc4b4d1712b8628459",
@@ -231,32 +122,6 @@
     "video_file": "tesla_ep10_20261101_184908.mp4",
     "thumbnail_file": "thumb_ep10_20261101_184908.jpg",
     "metadata_file": "metadata_ep10_20261101_184908.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
-    "episode": 10,
-    "topic": "The Death Ray and the Peace Beam: Tesla’s Vision to End All War",
-    "dialogue_hash": "b60715e4b229897f7412b7b9a76b931fce6a5fd78bfe88424bddfd80e52b22eb",
-    "date": "2026-11-01T19:10:12.427379",
-    "duration_sec": 1040.89,
-    "duration_min": 17.35,
-    "video_file": "tesla_ep10_20261101_184908.mp4",
-    "thumbnail_file": "thumb_ep10_20261101_184908.jpg",
-    "metadata_file": "metadata_ep10_20261101_184908.json",
-    "channel": "THE TESLA CURRENTS",
-    "handle": "@TheTeslaCurrents"
-  },
-  {
-    "episode": 11,
-    "topic": "If You Only Knew the Magnificence of 3, 6, and 9: The Cosmic Geometry of Energy",
-    "dialogue_hash": "a5fcc2759de43f804f406992176dfa8677d4f1fcd558073e3fafda7fc5f4d671",
-    "date": "2026-11-02T22:50:05.155958",
-    "duration_sec": 939.02,
-    "duration_min": 15.65,
-    "video_file": "tesla_ep11_20261102_224103.mp4",
-    "thumbnail_file": "thumb_ep11_20261102_224103.jpg",
-    "metadata_file": "metadata_ep11_20261102_224103.json",
     "channel": "THE TESLA CURRENTS",
     "handle": "@TheTeslaCurrents"
   },

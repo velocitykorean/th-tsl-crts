@@ -1,4 +1,4 @@
-name: Generate YouTube Video
+name: Generate & Publish YouTube Episode
 
 on:
   workflow_dispatch:
@@ -8,34 +8,42 @@ on:
         required: true
         default: '20.0'
       topic:
-        description: 'Custom topic override (leave blank for automatic curriculum)'
+        description: 'Custom topic override (leave blank for the automatic curriculum)'
         required: false
         default: ''
       preview_seconds:
-        description: 'Preview seconds (e.g. 30.0 for quick test, 0 for full video)'
+        description: 'Preview seconds (e.g. 30 for a quick test, 0 for full video)'
         required: false
         default: '0'
       force_publish:
-        description: 'Force upload regardless of scheduled day of week (true/false)'
+        description: 'Force upload even outside the configured upload days'
         required: false
         default: 'false'
         type: boolean
   schedule:
-    - cron: '0 14 * * *' # Runs daily at 2:00 PM UTC (YouTube: Mon/Wed/Fri, Facebook: Daily)
+    - cron: '20 14 * * *' # Daily
+
+concurrency:
+  group: youtube-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
 
 jobs:
   build-and-render:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    permissions:
-      contents: write
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -47,7 +55,7 @@ jobs:
 
       - name: Cache Kokoro AI Models
         id: cache-models
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: models
           key: kokoro-v1.0-models-${{ hashFiles('requirements.txt') }}
@@ -64,11 +72,11 @@ jobs:
           mkdir -p models
           if [ ! -f "models/kokoro-v1.0.onnx" ]; then
             echo "Downloading kokoro-v1.0.onnx from GitHub Releases..."
-            curl -L -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+            curl -L --retry 4 --retry-delay 5 -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           fi
           if [ ! -f "models/voices-v1.0.bin" ]; then
             echo "Downloading voices-v1.0.bin from GitHub Releases..."
-            curl -L -o models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+            curl -L --retry 4 --retry-delay 5 -o models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
           fi
           ls -lh models/
 
@@ -77,8 +85,10 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
           if [ -n "$YOUTUBE_TOKEN_JSON" ]; then
-            echo "$YOUTUBE_TOKEN_JSON" > token.json
+            printf '%s' "$YOUTUBE_TOKEN_JSON" > token.json
             echo "[Runner] Injected YouTube token secret."
+          else
+            echo "[Runner] WARNING: YOUTUBE_TOKEN_JSON secret is empty."
           fi
 
       - name: Execute Autonomous Video Pipeline
@@ -86,22 +96,27 @@ jobs:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          INPUT_DURATION: ${{ github.event.inputs.duration || '20.0' }}
+          INPUT_TOPIC: ${{ github.event.inputs.topic }}
+          INPUT_PREVIEW: ${{ github.event.inputs.preview_seconds || '0' }}
+          INPUT_FORCE: ${{ github.event.inputs.force_publish || 'false' }}
         run: |
-          CMD="python auto_pipeline.py --duration ${{ github.event.inputs.duration || '20.0' }}"
-          if [ -n "${{ github.event.inputs.topic }}" ]; then
-            CMD="$CMD --topic \"${{ github.event.inputs.topic }}\""
+          ARGS=(--duration "$INPUT_DURATION")
+          if [ -n "$INPUT_TOPIC" ]; then
+            ARGS+=(--topic "$INPUT_TOPIC")
           fi
-          if [ "${{ github.event.inputs.preview_seconds }}" != "0" ] && [ -n "${{ github.event.inputs.preview_seconds }}" ]; then
-            CMD="$CMD --preview ${{ github.event.inputs.preview_seconds }}"
+          if [ "$INPUT_PREVIEW" != "0" ] && [ -n "$INPUT_PREVIEW" ]; then
+            ARGS+=(--preview "$INPUT_PREVIEW")
           fi
-          if [ "${{ github.event.inputs.force_publish }}" = "true" ]; then
-            CMD="$CMD --force-publish"
+          if [ "$INPUT_FORCE" = "true" ]; then
+            ARGS+=(--force-publish)
           fi
-          echo "Executing: $CMD"
-          eval $CMD
+          echo "Executing: python auto_pipeline.py ${ARGS[*]}"
+          python auto_pipeline.py "${ARGS[@]}"
 
       - name: Upload Video & Thumbnail Artifacts
-        uses: actions/upload-artifact@v4
+        if: always()
+        uses: actions/upload-artifact@v7
         with:
           name: tesla-currents-video-package
           path: |
@@ -109,11 +124,19 @@ jobs:
             output/*.jpg
             output/*.json
           retention-days: 14
+          if-no-files-found: ignore
 
       - name: Commit & Push Updated History Registry
+        if: always()
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           git add published_videos.json history.json history.js
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(history): record newly produced episode [skip ci]" && git push)
+          if git diff --quiet && git diff --staged --quiet; then
+            echo "No history changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(history): record newly produced episode [skip ci]"
+          git pull --rebase origin main || true
+          git push
         continue-on-error: true

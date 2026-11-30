@@ -86,3 +86,42 @@ FONT_CANDIDATES = [
 ]
 FONT_PATH = next((p for p in FONT_CANDIDATES if os.path.exists(p)), "arial.ttf")
 FALLBACK_FONT_PATH = FONT_PATH
+
+
+# ---------------------------------------------------------------------------
+# Publishing, branding & upload configuration
+# ---------------------------------------------------------------------------
+VIDEO_FILE_PREFIX = "tesla"
+BRAND_NAME = "Nikola Tesla"
+NARRATOR_PERSONA = (
+    "Nikola Tesla's intellectual and spiritual successor, the lead visionary for 'The Tesla Currents'. "
+    "Poetic, cosmic, aristocratic narration in the prophetic cadence of Tesla: wonder, precision, "
+    "and dramatic historical detail."
+)
+ABOUT_TEXT = (
+    "The Tesla Currents explores Nikola Tesla's visionary science and the mysteries of energy: "
+    "alternating current, wireless power, resonance, the 3-6-9 pattern, the luminous aether, "
+    "and the eternal tension between solitary genius and commercial exploitation."
+)
+SIGNATURE_QUOTE = "The present is theirs; the future, for which I really worked, is mine."
+SIGNATURE_AUTHOR = "Nikola Tesla"
+RECOMMENDED_RESOURCES = [
+    "My Inventions: The Autobiography of Nikola Tesla (1919)",
+    "Colorado Springs Notes, 1899-1900",
+    "The Problem of Increasing Human Energy (1900)",
+    "Tesla: Man Out of Time — Margaret Cheney",
+    "Wizard: The Life and Times of Nikola Tesla — Marc Seifer",
+    "Experiments with Alternate Currents of High Potential (1892)",
+]
+HASHTAGS = "#NikolaTesla #Tesla #Science #Energy"
+YOUTUBE_TAGS = [
+    "Nikola Tesla", "Tesla", "Science", "Physics", "Electrical Engineering",
+    "Wireless Power", "Alternating Current", "Resonance", "Free Energy",
+    "History of Science", "Inventions", "The Tesla Currents",
+]
+YOUTUBE_CHANNEL_ID = "UCwf5ovI7iG9wXblRdqaKlCg"
+YOUTUBE_PLAYLIST_TITLE = "The Tesla Currents | Full Episodes"
+YOUTUBE_CATEGORY_ID = "27"
+YOUTUBE_UPLOAD_DAYS = list(range(7))
+ENABLE_KEN_BURNS = True
+THUMBNAIL_CENTER_X = 1355

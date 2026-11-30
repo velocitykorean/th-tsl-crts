@@ -1,41 +1,72 @@
-import os, sys, json, time
+"""YouTube uploader with credential validation, retries, and playlist support."""
+
+import json
+import os
+import sys
+import time
+
 import config
 
-if sys.platform == 'win32':
-    try: sys.stdout.reconfigure(encoding='utf-8')
-    except Exception: pass
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
-def get_youtube_credentials():
-    """Retrieves and refreshes YouTube OAuth2 credentials from token file or environment variable."""
-    from google.oauth2.credentials import Credentials
-    from google.auth.transport.requests import Request
 
-    raw_token = os.environ.get("YOUTUBE_TOKEN_JSON", "")
-    token_data = None
+_CACHED_CREDENTIALS = None
+_CACHED_CHANNEL = None
 
-    if raw_token.strip():
+
+def _token_candidates():
+    yield "env:YOUTUBE_TOKEN_JSON"
+    yield os.path.join(config.BASE_DIR, "token.json")
+    fallback = os.environ.get("YOUTUBE_TOKEN_FILE", "")
+    if fallback:
+        yield fallback
+    yield os.path.join(
+        os.path.expanduser("~"),
+        "Downloads",
+        "kreggscode",
+        "open code",
+        "bots",
+        "youtube refresh tokens bot",
+        f"token_{config.CHANNEL_NAME.title()}.json",
+    )
+    # Legacy machine-specific fallback (only used for local runs).
+    yield r"C:\Users\kreg9\Downloads\kreggscode\open code\bots\youtube refresh tokens bot\token_" + config.CHANNEL_NAME.title() + ".json"
+
+
+def _load_token_data():
+    for candidate in _token_candidates():
         try:
-            token_data = json.loads(raw_token)
+            if candidate.startswith("env:"):
+                raw = os.environ.get(candidate.split(":", 1)[1], "")
+                if raw.strip():
+                    return json.loads(raw)
+            elif os.path.exists(candidate):
+                with open(candidate, "r", encoding="utf-8") as handle:
+                    return json.load(handle)
         except Exception:
-            pass
+            continue
+    return None
 
-    if not token_data:
-        # Check local repo token.json
-        local_p = os.path.join(config.BASE_DIR, "token.json")
-        if os.path.exists(local_p):
-            with open(local_p, "r", encoding="utf-8") as f:
-                token_data = json.load(f)
 
-    if not token_data:
-        # Fallback to local default path
-        fallback_p = r"C:\Users\kreg9\Downloads\kreggscode\open code\bots\youtube refresh tokens bot\token_The Freudian Depths.json"
-        if os.path.exists(fallback_p):
-            with open(fallback_p, "r", encoding="utf-8") as f:
-                token_data = json.load(f)
+def get_youtube_credentials(force_refresh=False):
+    """Build refreshed OAuth2 credentials from the environment or token file."""
+    global _CACHED_CREDENTIALS
+    if _CACHED_CREDENTIALS is not None and not force_refresh:
+        return _CACHED_CREDENTIALS
 
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+
+    token_data = _load_token_data()
     if not token_data or not token_data.get("refresh_token"):
-        print("[YouTube Uploader] No valid YouTube refresh token found.")
-        return None
+        raise RuntimeError(
+            "No YouTube refresh token found. Set the YOUTUBE_TOKEN_JSON secret "
+            "or place token.json in the repository root."
+        )
 
     creds = Credentials(
         None,
@@ -43,73 +74,178 @@ def get_youtube_credentials():
         token_uri=token_data.get("token_uri", "https://oauth2.googleapis.com/token"),
         client_id=token_data.get("client_id"),
         client_secret=token_data.get("client_secret"),
-        scopes=["https://www.googleapis.com/auth/youtube"]
+        scopes=["https://www.googleapis.com/auth/youtube"],
     )
-
     try:
         creds.refresh(Request())
-        return creds
-    except Exception as e:
-        print(f"[YouTube Uploader] Error refreshing OAuth token: {e}")
+    except Exception as exc:
+        raise RuntimeError(f"Could not refresh the YouTube OAuth token: {exc}") from exc
+
+    _CACHED_CREDENTIALS = creds
+    return creds
+
+
+def _youtube_client():
+    from googleapiclient.discovery import build
+
+    return build("youtube", "v3", credentials=get_youtube_credentials(), cache_discovery=False)
+
+
+def validate_youtube_credentials():
+    """Fail fast if the token is dead or belongs to the wrong channel."""
+    global _CACHED_CHANNEL
+    if _CACHED_CHANNEL:
+        return _CACHED_CHANNEL
+
+    youtube = _youtube_client()
+    response = youtube.channels().list(part="snippet,statistics", mine=True).execute()
+    items = response.get("items") or []
+    if not items:
+        raise RuntimeError("YouTube token is valid but no channel is attached to it.")
+    channel = items[0]
+    expected = getattr(config, "YOUTUBE_CHANNEL_ID", "")
+    if expected and channel["id"] != expected:
+        raise RuntimeError(
+            f"YouTube token belongs to '{channel['snippet']['title']}' ({channel['id']}), "
+            f"but this repository is configured for channel {expected}. Refusing to upload."
+        )
+
+    stats = channel.get("statistics", {})
+    print(
+        f"[YouTube] Authenticated as '{channel['snippet']['title']}' "
+        f"({channel['id']}) | subscribers={stats.get('subscriberCount', 'hidden')} "
+        f"| videos={stats.get('videoCount', '?')}"
+    )
+    _CACHED_CHANNEL = channel
+    return channel
+
+
+def _is_retryable(exc):
+    text = str(exc)
+    return any(code in text for code in ("401", "500", "502", "503", "504", "429", "timed out", "Timeout", "Connection"))
+
+
+def _ensure_playlist(youtube, video_id):
+    playlist_title = getattr(config, "YOUTUBE_PLAYLIST_TITLE", "").strip()
+    if not playlist_title:
+        return None
+    try:
+        playlists = youtube.playlists().list(part="id,snippet", mine=True, maxResults=50).execute()
+        playlist = next(
+            (
+                item for item in playlists.get("items", [])
+                if item["snippet"]["title"].strip().lower() == playlist_title.lower()
+            ),
+            None,
+        )
+        if playlist is None:
+            playlist = youtube.playlists().insert(
+                part="snippet,status",
+                body={
+                    "snippet": {"title": playlist_title, "description": f"Full episodes from {config.CHANNEL_NAME}."},
+                    "status": {"privacyStatus": "public"},
+                },
+            ).execute()
+            print(f"[YouTube] Created playlist: {playlist_title}")
+
+        youtube.playlistItems().insert(
+            part="snippet",
+            body={
+                "snippet": {
+                    "playlistId": playlist["id"],
+                    "resourceId": {"kind": "youtube#video", "videoId": video_id},
+                }
+            },
+        ).execute()
+        print(f"[YouTube] Added video to playlist: {playlist_title}")
+        return playlist["id"]
+    except Exception as exc:
+        print(f"[YouTube] Playlist step skipped: {exc}")
         return None
 
-def upload_to_youtube(video_path: str, thumbnail_path: str, metadata: dict, privacy: str = "public") -> str:
-    """Uploads video to YouTube with title, description, tags, and custom 1080p thumbnail."""
-    from googleapiclient.discovery import build
+
+def upload_to_youtube(video_path, thumbnail_path, metadata, privacy="public", max_retries=3):
+    """Upload a video, set its thumbnail, and add it to the channel playlist.
+
+    Raises RuntimeError if the upload cannot be completed so the workflow turns
+    red instead of silently pretending a video was published.
+    """
+    from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
-    creds = get_youtube_credentials()
-    if not creds:
-        print("[YouTube Uploader] Skipping upload: credentials not configured.")
-        return None
+    validate_youtube_credentials()
 
-    youtube = build("youtube", "v3", credentials=creds)
-
-    title = metadata.get("title", f"{config.CHANNEL_NAME} Episode")
-    description = metadata.get("description", "")
-    tags = metadata.get("tags", ["Sigmund Freud", "Psychoanalysis", "Psychology", "Unconscious Mind", "Freudian Depths"])
+    title = (metadata.get("title") or f"{config.CHANNEL_NAME} Episode")[:100]
+    description = (metadata.get("description") or "")[:5000]
+    tags = metadata.get("tags") or []
+    category_id = str(metadata.get("categoryId") or getattr(config, "YOUTUBE_CATEGORY_ID", "27"))
 
     body = {
         "snippet": {
-            "title": title[:100],  # YouTube title limit
-            "description": description[:5000],
+            "title": title,
+            "description": description,
             "tags": tags,
-            "categoryId": "27"  # Education
+            "categoryId": category_id,
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
         },
         "status": {
             "privacyStatus": privacy,
-            "selfDeclaredMadeForKids": False
-        }
+            "selfDeclaredMadeForKids": False,
+            "license": "youtube",
+            "embeddable": True,
+            "publicStatsViewable": True,
+        },
     }
 
-    print(f"\n[YouTube Uploader] Initializing upload for: '{title[:60]}...'")
-    media = MediaFileUpload(video_path, chunksize=10 * 1024 * 1024, resumable=True)
-    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
-
-    response = None
     file_size = os.path.getsize(video_path)
-    print(f"[YouTube Uploader] Uploading {file_size / (1024 * 1024):.1f} MB to YouTube ({privacy})...")
+    last_error = None
 
-    while response is None:
-        status, response = request.next_chunk()
-        if status:
-            pct = int(status.progress() * 100)
-            print(f"  [YouTube Progress] {pct}% uploaded...")
-
-    video_id = response.get("id")
-    video_url = f"https://youtu.be/{video_id}"
-    print(f"[YouTube Uploader] SUCCESS! Video live at: {video_url}")
-
-    # Upload custom thumbnail
-    if thumbnail_path and os.path.exists(thumbnail_path):
+    for attempt in range(1, max_retries + 1):
         try:
-            print(f"[YouTube Uploader] Setting custom 1080p thumbnail: {os.path.basename(thumbnail_path)}...")
-            youtube.thumbnails().set(
-                videoId=video_id,
-                media_body=MediaFileUpload(thumbnail_path)
-            ).execute()
-            print("[YouTube Uploader] Custom thumbnail set successfully.")
-        except Exception as e:
-            print(f"[YouTube Uploader] Warning setting thumbnail: {e}")
+            youtube = _youtube_client()
+            print(f"\n[YouTube] Uploading '{title[:70]}...' ({file_size / (1024 * 1024):.1f} MB, {privacy})")
+            print(f"[YouTube] Attempt {attempt}/{max_retries}")
+            media = MediaFileUpload(video_path, chunksize=8 * 1024 * 1024, resumable=True)
+            request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
-    return video_url
+            response = None
+            while response is None:
+                status, response = request.next_chunk()
+                if status:
+                    print(f"  [YouTube Progress] {int(status.progress() * 100)}% uploaded...")
+
+            video_id = response.get("id")
+            if not video_id:
+                raise RuntimeError(f"YouTube returned no video id: {response}")
+            video_url = f"https://youtu.be/{video_id}"
+            print(f"[YouTube] SUCCESS! Video live at: {video_url}")
+
+            if thumbnail_path and os.path.exists(thumbnail_path):
+                try:
+                    youtube.thumbnails().set(
+                        videoId=video_id,
+                        media_body=MediaFileUpload(thumbnail_path),
+                    ).execute()
+                    print("[YouTube] Custom thumbnail set successfully.")
+                except Exception as exc:
+                    print(f"[YouTube] Warning: could not set thumbnail: {exc}")
+
+            _ensure_playlist(youtube, video_id)
+            return video_url
+
+        except Exception as exc:
+            last_error = exc
+            # A stale access token can be refreshed and retried.
+            try:
+                get_youtube_credentials(force_refresh=True)
+            except Exception:
+                pass
+            if attempt < max_retries and _is_retryable(exc):
+                wait = 5 * attempt
+                print(f"[YouTube] Upload attempt {attempt} failed ({exc}); retrying in {wait}s...")
+                time.sleep(wait)
+                continue
+            break
+
+    raise RuntimeError(f"YouTube upload failed after {max_retries} attempts: {last_error}")
