@@ -275,6 +275,16 @@ def render_podcast_video(
             split_sentence_into_single_lines(words, font_quote, max_sub_w, dummy_draw, space_w, max_words=7)
         )
 
+    # Keep every line on screen through pauses and gaps. The first line is
+    # visible immediately, and each line stays up until the next one begins.
+    for idx, line in enumerate(single_line_chunks):
+        line["display_start"] = 0.0 if idx == 0 else line["start"]
+        line["display_end"] = (
+            single_line_chunks[idx + 1]["start"]
+            if idx + 1 < len(single_line_chunks)
+            else line["end"] + 1.0
+        )
+
     ffmpeg_cmd = [
         "ffmpeg", "-y",
         "-f", "rawvideo",
@@ -321,9 +331,7 @@ def render_podcast_video(
         frame_img = Image.alpha_composite(frame_img, static_overlay)
         draw = ImageDraw.Draw(frame_img)
 
-        intro_active = bool(title_text) and t_sec < 2.8
-        if not intro_active:
-            visualizer.draw_frame(draw, f_idx)
+        visualizer.draw_frame(draw, f_idx)
 
         ratio = min(1.0, t_sec / max(1.0, total_audio_sec))
         draw.line([(0, 1025), (int(width * ratio), 1025)], fill=(218, 165, 32), width=4)
@@ -333,10 +341,10 @@ def render_podcast_video(
 
         curr_c = single_line_chunks[active_chunk_idx] if active_chunk_idx < num_chunks else None
         chunk = None
-        if curr_c and (curr_c["start"] <= t_sec <= (curr_c["end"] + 0.15)):
+        if curr_c and (curr_c["display_start"] <= t_sec < curr_c["display_end"]):
             chunk = curr_c
 
-        if chunk and not intro_active:
+        if chunk:
             for wm in chunk["words"]:
                 is_active = (wm["start"] <= t_sec <= wm["end"])
                 color = (255, 215, 0) if is_active else (245, 245, 245)

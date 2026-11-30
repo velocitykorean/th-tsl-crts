@@ -94,7 +94,7 @@ def _preflight_youtube():
     validate_youtube_credentials()
 
 
-def run_auto_pipeline(target_minutes=20.0, topic=None, dry_run=False, preview_seconds=None, force_publish=False):
+def run_auto_pipeline(target_minutes=9.0, topic=None, dry_run=False, preview_seconds=None, force_publish=False):
     active_voice = getattr(config, "KOKORO_VOICE", config.VOICE_HOST1) if getattr(config, "TTS_ENGINE", "kokoro") == "kokoro" else config.VOICE_HOST1
     print("=" * 78)
     print(f"    [YOUTUBE BOT] {config.CHANNEL_NAME} ({config.CHANNEL_HANDLE})")
@@ -259,7 +259,7 @@ def run_auto_pipeline(target_minutes=20.0, topic=None, dry_run=False, preview_se
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=f"{config.CHANNEL_NAME} Automation Pipeline")
-    parser.add_argument("--duration", type=float, default=20.0, help="Target duration in minutes (default: 20.0)")
+    parser.add_argument("--duration", type=float, default=9.0, help="Target duration in minutes (default: 9.0)")
     parser.add_argument("--topic", type=str, default=None, help="Custom topic override")
     parser.add_argument("--dry-run", action="store_true", help="Generate without uploading")
     parser.add_argument("--preview", type=float, default=None, help="Render preview seconds only (e.g. 30.0)")

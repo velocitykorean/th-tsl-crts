@@ -442,7 +442,7 @@ Current act: {act['title']} - {act['description']}
 {continuity}{avoid}
 RULES:
 1. One narrator only: name "{host}", speaker "male".
-2. Every turn must be 65-90 words of rich, specific, spoken narration.
+2. Every turn must be 55-75 words of rich, specific, spoken narration.
 3. Build a real argument: claim, evidence, concrete example or historical detail, implication.
 4. Use accurate quotations and attributions; if uncertain, paraphrase instead of inventing a quote.
 5. No filler, no repeated sentences, no "in this video", no mention of AI or prompts.
@@ -463,7 +463,7 @@ Write EXACTLY {need} narration turns continuing the act "{act['title']}" for the
 Thesis: {_sanitize_prompt_text(plan.get('focus') or '')}
 Previous lines to continue from (do not repeat them): {safe_tail}
 Use a scholarly, non-graphic register. Discuss ideas, institutions, and historical processes without graphic violence, gore, sexual content, self-harm, slurs, or hateful stereotypes.
-One narrator named "{host}" (speaker "male"). Each turn 65-90 words. Give every turn new evidence or a new implication.
+One narrator named "{host}" (speaker "male"). Each turn 55-75 words. Give every turn new evidence or a new implication.
 Return ONLY a JSON array:
 [{{"speaker": "male", "name": "{host}", "text": "..."}}]"""
         try:
@@ -478,7 +478,7 @@ Return ONLY a JSON array:
 
 def generate_dialogue(plan, ep_num, past_topics, target_turns, past_hashes, min_turns, min_words):
     acts = plan["acts"]
-    per_act = max(4, (target_turns + len(acts) - 1) // len(acts))
+    per_act = max(3, (target_turns + len(acts) - 1) // len(acts))
     dialogue = []
     seen = set()
 
@@ -538,10 +538,17 @@ def generate_story(
     past_hashes=None,
     topic=None,
     target_minutes=20.0,
-    target_turns=35,
-    min_turns=30,
-    min_words=1500,
+    target_turns=None,
+    min_turns=None,
+    min_words=None,
 ):
+    target_minutes = float(target_minutes or 9.0)
+    if target_turns is None:
+        target_turns = max(10, min(36, round(target_minutes * 1.7)))
+    if min_turns is None:
+        min_turns = max(9, int(round(target_turns * 0.8)))
+    if min_words is None:
+        min_words = max(600, int(round(target_minutes * 80)))
     past_topics = list(past_topics or [])
     past_hashes = set(past_hashes or set())
 

@@ -6,7 +6,7 @@ on:
       duration:
         description: 'Target video duration in minutes'
         required: true
-        default: '20.0'
+        default: '9.0'
       topic:
         description: 'Custom topic override (leave blank for the automatic curriculum)'
         required: false
@@ -96,7 +96,7 @@ jobs:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          INPUT_DURATION: ${{ github.event.inputs.duration || '20.0' }}
+          INPUT_DURATION: ${{ github.event.inputs.duration || '9.0' }}
           INPUT_TOPIC: ${{ github.event.inputs.topic }}
           INPUT_PREVIEW: ${{ github.event.inputs.preview_seconds || '0' }}
           INPUT_FORCE: ${{ github.event.inputs.force_publish || 'false' }}
