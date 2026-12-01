@@ -138,5 +138,21 @@
     "channel": "THE TESLA CURRENTS",
     "handle": "@TheTeslaCurrents",
     "youtube_url": "https://youtu.be/uHkgPFD2e6w"
+  },
+  {
+    "episode": 12,
+    "topic": "Tesla’s Number 2: The Unseen Logic of Intuition",
+    "dialogue_hash": "1e80d604114f9a9ae5754d14903aa2c821e98c47722668fb27de32b66a3e4a34",
+    "date": "2026-12-01T05:06:11.145322",
+    "duration_sec": 500.35,
+    "duration_min": 8.34,
+    "video_file": "tesla_ep12_20261201_044423.mp4",
+    "thumbnail_file": "thumb_ep12_20261201_044423.jpg",
+    "metadata_file": "metadata_ep12_20261201_044423.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/00AYB-Isbq0"
   }
 ]
