@@ -154,5 +154,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/00AYB-Isbq0"
+  },
+  {
+    "episode": 13,
+    "topic": "Tesla’s Earth-Resonance: The Hidden Circuit Beneath Lightning",
+    "dialogue_hash": "31ec17589408eb234b8e3cf7c6b25168874900f72ec7695b03c617354b1e69c9",
+    "date": "2026-12-02T12:53:01.573953",
+    "duration_sec": 511.47,
+    "duration_min": 8.52,
+    "video_file": "tesla_ep13_20261202_122920.mp4",
+    "thumbnail_file": "thumb_ep13_20261202_122920.jpg",
+    "metadata_file": "metadata_ep13_20261202_122920.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/UAuNtZHp9OA"
   }
 ]
