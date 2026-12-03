@@ -171,6 +171,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/UAuNtZHp9OA"
+  },
+  {
+    "episode": 14,
+    "topic": "Tesla’s Slave Generator: Closed-Loop Synchronization Without Wires",
+    "dialogue_hash": "a475ef25e35fe034d76123e3888f648aec4f9f3650e72483c1af6c1943553c19",
+    "date": "2026-12-03T16:55:04.304213",
+    "duration_sec": 521.99,
+    "duration_min": 8.7,
+    "video_file": "tesla_ep14_20261203_163801.mp4",
+    "thumbnail_file": "thumb_ep14_20261203_163801.jpg",
+    "metadata_file": "metadata_ep14_20261203_163801.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/H-jX4B9-Q-E"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
