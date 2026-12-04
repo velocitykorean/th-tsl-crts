@@ -187,6 +187,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/H-jX4B9-Q-E"
+  },
+  {
+    "episode": 15,
+    "topic": "Tesla’s Magnifying Transmitter: Earthquake-Waves from Resonant Antennas",
+    "dialogue_hash": "2b4bb227bc4db853bcedb6bb2770944f71a35e0c28a91bf97aa1ee6a195dcead",
+    "date": "2026-12-04T22:18:42.362295",
+    "duration_sec": 531.37,
+    "duration_min": 8.86,
+    "video_file": "tesla_ep15_20261204_220202.mp4",
+    "thumbnail_file": "thumb_ep15_20261204_220202.jpg",
+    "metadata_file": "metadata_ep15_20261204_220202.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/QYziZEPOH7I"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
