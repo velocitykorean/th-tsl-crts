@@ -203,6 +203,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/QYziZEPOH7I"
+  },
+  {
+    "episode": 16,
+    "topic": "Tesla’s Magnets: The Motor Principle Without Commutation",
+    "dialogue_hash": "aac49e987d6b8ddcb59e8ccb8eb1a48f89c16963f1dab84925fe1e5c642d5409",
+    "date": "2026-12-05T22:16:33.010932",
+    "duration_sec": 533.68,
+    "duration_min": 8.89,
+    "video_file": "tesla_ep16_20261205_215510.mp4",
+    "thumbnail_file": "thumb_ep16_20261205_215510.jpg",
+    "metadata_file": "metadata_ep16_20261205_215510.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/V9pHpbgQxR8"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
