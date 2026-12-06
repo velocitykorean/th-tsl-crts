@@ -218,5 +218,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/V9pHpbgQxR8"
+  },
+  {
+    "episode": 17,
+    "topic": "Tesla’s Magnifying Transmitter: The Art of Step-Up Impulses",
+    "dialogue_hash": "8b1c0db77e6f6bafb7f4fbbac93eb9cf9b8ceabea64f643ea6b651c0ae56ae76",
+    "date": "2026-12-06T22:11:19.025749",
+    "duration_sec": 519.35,
+    "duration_min": 8.66,
+    "video_file": "tesla_ep17_20261206_215427.mp4",
+    "thumbnail_file": "thumb_ep17_20261206_215427.jpg",
+    "metadata_file": "metadata_ep17_20261206_215427.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/VDAFQFiqauk"
   }
 ]
