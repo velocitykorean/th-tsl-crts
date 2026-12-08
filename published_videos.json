@@ -234,5 +234,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/VDAFQFiqauk"
+  },
+  {
+    "episode": 18,
+    "topic": "Tesla’s Autobiographical Oscillator: The Clockwork of Invisible Frequencies",
+    "dialogue_hash": "addfef6b4bd60239313cc628f6cf5192c5fb7e2b3b09cc9eb1b9be1b629851bf",
+    "date": "2026-12-08T03:55:28.702424",
+    "duration_sec": 481.6,
+    "duration_min": 8.03,
+    "video_file": "tesla_ep18_20261208_033350.mp4",
+    "thumbnail_file": "thumb_ep18_20261208_033350.jpg",
+    "metadata_file": "metadata_ep18_20261208_033350.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/tb9hMyxEqZ8"
   }
 ]
