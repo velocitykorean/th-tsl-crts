@@ -250,5 +250,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/tb9hMyxEqZ8"
+  },
+  {
+    "episode": 19,
+    "topic": "The 1899 Wardenclyffe Receivers: Silent Experiments in Precision",
+    "dialogue_hash": "ec978e995ebdd89c51713413691933feca5ed50d723e54e8d143e253fe77d76d",
+    "date": "2026-12-09T01:04:15.053578",
+    "duration_sec": 528.24,
+    "duration_min": 8.8,
+    "video_file": "tesla_ep19_20261209_004308.mp4",
+    "thumbnail_file": "thumb_ep19_20261209_004308.jpg",
+    "metadata_file": "metadata_ep19_20261209_004308.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/PLfMQgeQLhU"
   }
 ]
