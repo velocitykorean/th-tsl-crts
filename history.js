@@ -267,6 +267,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/PLfMQgeQLhU"
+  },
+  {
+    "episode": 20,
+    "topic": "Tesla and the Rotating Magnetic Field: The Induction Revolution",
+    "dialogue_hash": "7a5b4c9f8d9a0e5d14e472140a8422199cea4b1da6e03d994d7c67c2b05afb3e",
+    "date": "2026-12-10T05:25:39.033575",
+    "duration_sec": 518.9,
+    "duration_min": 8.65,
+    "video_file": "tesla_ep20_20261210_050348.mp4",
+    "thumbnail_file": "thumb_ep20_20261210_050348.jpg",
+    "metadata_file": "metadata_ep20_20261210_050348.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/MAs-bqnZjhs"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
