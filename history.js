@@ -283,6 +283,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/MAs-bqnZjhs"
+  },
+  {
+    "episode": 21,
+    "topic": "The 1901 Colorado Springs Wireless Experiments’ Signal Logging",
+    "dialogue_hash": "574546ed0af055dbc3bd8e7cdffb286584509ff16aaa9abcc4bd6c8462ccb09e",
+    "date": "2026-12-11T07:22:46.291253",
+    "duration_sec": 508.9,
+    "duration_min": 8.48,
+    "video_file": "tesla_ep21_20261211_070920.mp4",
+    "thumbnail_file": "thumb_ep21_20261211_070920.jpg",
+    "metadata_file": "metadata_ep21_20261211_070920.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/X1VkHB2h_5E"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
