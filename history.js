@@ -299,6 +299,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/X1VkHB2h_5E"
+  },
+  {
+    "episode": 22,
+    "topic": "Tesla’s High-Frequency Alternators and the Cinema of Oscillation",
+    "dialogue_hash": "3c9152959f76d456e9994f37858a8710878813860e0718dd17e7c8dbdcdb7283",
+    "date": "2026-12-12T07:29:44.274025",
+    "duration_sec": 521.29,
+    "duration_min": 8.69,
+    "video_file": "tesla_ep22_20261212_070530.mp4",
+    "thumbnail_file": "thumb_ep22_20261212_070530.jpg",
+    "metadata_file": "metadata_ep22_20261212_070530.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/ju9xWEH-kAE"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
