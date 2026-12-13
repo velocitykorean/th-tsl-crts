@@ -315,6 +315,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/ju9xWEH-kAE"
+  },
+  {
+    "episode": 23,
+    "topic": "Tesla’s Wireless Time Signaling: Clock Synchronization Without Wires",
+    "dialogue_hash": "d6aadd9460e36a2da01aaa39d928a171f03a4060db2a64642321e3368013f9a5",
+    "date": "2026-12-13T05:57:49.288588",
+    "duration_sec": 525.02,
+    "duration_min": 8.75,
+    "video_file": "tesla_ep23_20261213_053904.mp4",
+    "thumbnail_file": "thumb_ep23_20261213_053904.jpg",
+    "metadata_file": "metadata_ep23_20261213_053904.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/pQ90DAvB58g"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
