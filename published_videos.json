@@ -330,5 +330,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/pQ90DAvB58g"
+  },
+  {
+    "episode": 24,
+    "topic": "Tesla’s 1904 Magnifying Transmitter and the Art of Impedance",
+    "dialogue_hash": "9a7c3c31128b674224ca77e404f31b6a300991a6dceec53d3f8f0e01d73e72cd",
+    "date": "2026-12-14T05:31:09.788423",
+    "duration_sec": 526.55,
+    "duration_min": 8.78,
+    "video_file": "tesla_ep24_20261214_050658.mp4",
+    "thumbnail_file": "thumb_ep24_20261214_050658.jpg",
+    "metadata_file": "metadata_ep24_20261214_050658.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/f5DFtQfukNo"
   }
 ]
