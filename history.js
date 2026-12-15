@@ -347,6 +347,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/f5DFtQfukNo"
+  },
+  {
+    "episode": 25,
+    "topic": "Tesla’s Stream-Tube Modeling and the Geometry of Flux",
+    "dialogue_hash": "9953cd2cb21adcba76f99affb88412f358802295f99c38e7bb4c584ef616fb11",
+    "date": "2026-12-15T11:45:57.852032",
+    "duration_sec": 529.2,
+    "duration_min": 8.82,
+    "video_file": "tesla_ep25_20261215_112845.mp4",
+    "thumbnail_file": "thumb_ep25_20261215_112845.jpg",
+    "metadata_file": "metadata_ep25_20261215_112845.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/M8TNfnrNAJo"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
