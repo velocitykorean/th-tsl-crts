@@ -362,5 +362,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/M8TNfnrNAJo"
+  },
+  {
+    "episode": 26,
+    "topic": "Tesla and the Art of Radio: The Remote Control Boat 1898",
+    "dialogue_hash": "aea9987b7dc4fd8485ce693651dbcc8531e59cc164126881a6a22e627fc989c4",
+    "date": "2026-12-16T07:13:35.373097",
+    "duration_sec": 546.46,
+    "duration_min": 9.11,
+    "video_file": "tesla_ep26_20261216_065903.mp4",
+    "thumbnail_file": "thumb_ep26_20261216_065903.jpg",
+    "metadata_file": "metadata_ep26_20261216_065903.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/6sgV_3XYcrg"
   }
 ]
