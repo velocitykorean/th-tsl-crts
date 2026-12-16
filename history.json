@@ -378,5 +378,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/6sgV_3XYcrg"
+  },
+  {
+    "episode": 27,
+    "topic": "Tesla’s 1915 Draft: Weaponized Control of Electromechanical Systems",
+    "dialogue_hash": "fe536b69c23d8a0dbd387c1dfc0309b1a7ed7ff34387c01263c388a8c73b4628",
+    "date": "2026-12-16T22:36:55.216395",
+    "duration_sec": 554.13,
+    "duration_min": 9.24,
+    "video_file": "tesla_ep27_20261216_221353.mp4",
+    "thumbnail_file": "thumb_ep27_20261216_221353.jpg",
+    "metadata_file": "metadata_ep27_20261216_221353.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/gbIeCAHre0Q"
   }
 ]
