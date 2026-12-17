@@ -395,6 +395,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/gbIeCAHre0Q"
+  },
+  {
+    "episode": 28,
+    "topic": "Tesla’s Remote-Control Method: Royalties, Rights, and Inventive Proof",
+    "dialogue_hash": "c3349492694b1ed28fef4938ee382e701091c01cdbbe2a437dbd38510a092cc7",
+    "date": "2026-12-17T19:15:30.425555",
+    "duration_sec": 526.79,
+    "duration_min": 8.78,
+    "video_file": "tesla_ep28_20261217_190154.mp4",
+    "thumbnail_file": "thumb_ep28_20261217_190154.jpg",
+    "metadata_file": "metadata_ep28_20261217_190154.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/-Wb3nlMzaIQ"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
