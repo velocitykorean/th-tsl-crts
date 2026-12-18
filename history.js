@@ -411,6 +411,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/-Wb3nlMzaIQ"
+  },
+  {
+    "episode": 29,
+    "topic": "The Tesla–Marconi Rivalry: Ether As Strategy, Not Physics",
+    "dialogue_hash": "4362534bbd099453797e0f8f3da79d5dc18e91d896993f01e9af6b7f8b3f218b",
+    "date": "2026-12-18T19:18:17.388044",
+    "duration_sec": 541.68,
+    "duration_min": 9.03,
+    "video_file": "tesla_ep29_20261218_185635.mp4",
+    "thumbnail_file": "thumb_ep29_20261218_185635.jpg",
+    "metadata_file": "metadata_ep29_20261218_185635.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/qMKpSGfO42k"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
