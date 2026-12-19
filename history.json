@@ -426,5 +426,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/qMKpSGfO42k"
+  },
+  {
+    "episode": 30,
+    "topic": "Tesla’s Coils of Induction: The Closed Circuit Paradox",
+    "dialogue_hash": "e4c1aab781e5c57b89ea0ada10abc4b912a3d4296df3f1d4f8f03ea14c5fd582",
+    "date": "2026-12-19T18:49:32.862059",
+    "duration_sec": 549.24,
+    "duration_min": 9.15,
+    "video_file": "tesla_ep30_20261219_182811.mp4",
+    "thumbnail_file": "thumb_ep30_20261219_182811.jpg",
+    "metadata_file": "metadata_ep30_20261219_182811.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/XwwbqXZfF-E"
   }
 ]
