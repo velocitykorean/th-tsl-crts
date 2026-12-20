@@ -443,6 +443,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/XwwbqXZfF-E"
+  },
+  {
+    "episode": 31,
+    "topic": "Tesla’s 1917 Dielectric Measurements and the Vacuum Barrier",
+    "dialogue_hash": "37d3aab8d4bc2d63eb4951644d7889b9d4d6374f74b7df6c2e893c98e20ca2e4",
+    "date": "2026-12-20T18:44:47.309826",
+    "duration_sec": 511.52,
+    "duration_min": 8.53,
+    "video_file": "tesla_ep31_20261220_182412.mp4",
+    "thumbnail_file": "thumb_ep31_20261220_182412.jpg",
+    "metadata_file": "metadata_ep31_20261220_182412.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/gXAKTiIQPh0"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
