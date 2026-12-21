@@ -458,5 +458,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/gXAKTiIQPh0"
+  },
+  {
+    "episode": 32,
+    "topic": "Tesla’s Auto-Transformer: Step-Up Without the Usual Tradeoffs",
+    "dialogue_hash": "80db4d8dc3b25464f3b2754a27a8528d367d2332e079429a04006280c881274e",
+    "date": "2026-12-21T22:22:59.628576",
+    "duration_sec": 525.68,
+    "duration_min": 8.76,
+    "video_file": "tesla_ep32_20261221_220607.mp4",
+    "thumbnail_file": "thumb_ep32_20261221_220607.jpg",
+    "metadata_file": "metadata_ep32_20261221_220607.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/vpX-Iju0uoc"
   }
 ]
