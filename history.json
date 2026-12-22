@@ -474,5 +474,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/vpX-Iju0uoc"
+  },
+  {
+    "episode": 33,
+    "topic": "Teslas Hidden Frequencies: The Quivering of the Radiant Receiver",
+    "dialogue_hash": "f3d48d610c4dc535170866cb053663a9cd3fb4a63cb6812345832adb9602085a",
+    "date": "2026-12-22T20:50:35.147346",
+    "duration_sec": 503.69,
+    "duration_min": 8.39,
+    "video_file": "tesla_ep33_20261222_202704.mp4",
+    "thumbnail_file": "thumb_ep33_20261222_202704.jpg",
+    "metadata_file": "metadata_ep33_20261222_202704.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/klj28vkyefs"
   }
 ]
