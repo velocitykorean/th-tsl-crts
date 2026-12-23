@@ -491,6 +491,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/klj28vkyefs"
+  },
+  {
+    "episode": 34,
+    "topic": "Tesla’s Wardenclyffe Receivers: The Inverse Square Test",
+    "dialogue_hash": "1198ac5ff9a8820c096d0cf007f36ed13710ba64235f9c9b16029bfab08cd11d",
+    "date": "2026-12-23T20:17:18.796558",
+    "duration_sec": 502.15,
+    "duration_min": 8.37,
+    "video_file": "tesla_ep34_20261223_195925.mp4",
+    "thumbnail_file": "thumb_ep34_20261223_195925.jpg",
+    "metadata_file": "metadata_ep34_20261223_195925.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/dqTkO1chqnU"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
