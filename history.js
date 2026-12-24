@@ -507,6 +507,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/dqTkO1chqnU"
+  },
+  {
+    "episode": 35,
+    "topic": "Tesla’s Early Tracing of Resonance in Steamship Experiments",
+    "dialogue_hash": "783900555f2efed3b1b8ddc9d1907c9063d2e2ba2573e536c96ed592220448bc",
+    "date": "2026-12-24T20:20:26.017183",
+    "duration_sec": 512.34,
+    "duration_min": 8.54,
+    "video_file": "tesla_ep35_20261224_195959.mp4",
+    "thumbnail_file": "thumb_ep35_20261224_195959.jpg",
+    "metadata_file": "metadata_ep35_20261224_195959.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/v6L-j-CG0Eg"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
