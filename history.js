@@ -523,6 +523,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/v6L-j-CG0Eg"
+  },
+  {
+    "episode": 36,
+    "topic": "Tesla’s Alternator Experiments: Stamping the Blueprint of High-Frequency Power",
+    "dialogue_hash": "d3e460e729aa4b29627f6426bb45918d0514c75b03ea838ce933cddcbe773e7e",
+    "date": "2026-12-25T20:09:04.340849",
+    "duration_sec": 549.27,
+    "duration_min": 9.15,
+    "video_file": "tesla_ep36_20261225_195135.mp4",
+    "thumbnail_file": "thumb_ep36_20261225_195135.jpg",
+    "metadata_file": "metadata_ep36_20261225_195135.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/_inXQQ2Ha_E"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
