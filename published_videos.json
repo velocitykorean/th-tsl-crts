@@ -538,5 +538,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/_inXQQ2Ha_E"
+  },
+  {
+    "episode": 37,
+    "topic": "Tesla’s Electrodeless Discharge: Color, Pressure, and Light",
+    "dialogue_hash": "4bd33d2ec65e5da4f6f1c72e71c8a07ea79bb1c134b6bf1da0fa3aa87a90a497",
+    "date": "2026-12-26T19:21:41.201894",
+    "duration_sec": 550.2,
+    "duration_min": 9.17,
+    "video_file": "tesla_ep37_20261226_185353.mp4",
+    "thumbnail_file": "thumb_ep37_20261226_185353.jpg",
+    "metadata_file": "metadata_ep37_20261226_185353.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/wf00XitPHAo"
   }
 ]
