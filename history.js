@@ -555,6 +555,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/wf00XitPHAo"
+  },
+  {
+    "episode": 38,
+    "topic": "Tesla’s Brush Discharge Experiments and High-Voltage Dynamics",
+    "dialogue_hash": "96309e68353294c29f4a1315a4d8ce19f2c64f71c6accd723338b858ab8094e0",
+    "date": "2026-12-27T19:18:01.432438",
+    "duration_sec": 534.89,
+    "duration_min": 8.91,
+    "video_file": "tesla_ep38_20261227_185326.mp4",
+    "thumbnail_file": "thumb_ep38_20261227_185326.jpg",
+    "metadata_file": "metadata_ep38_20261227_185326.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/2D5k4nunvSk"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
