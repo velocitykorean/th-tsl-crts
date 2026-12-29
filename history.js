@@ -587,6 +587,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/v_Pc66S8mvk"
+  },
+  {
+    "episode": 40,
+    "topic": "Tesla’s Unbuilt Airship Experiments and Electrical Propulsion Trials",
+    "dialogue_hash": "523d4a9307d60a0420a4d78ee2bc5559f27c08fa4a98c66b8b9fd2de78c948c3",
+    "date": "2026-12-29T21:46:14.689302",
+    "duration_sec": 519.38,
+    "duration_min": 8.66,
+    "video_file": "tesla_ep40_20261229_212404.mp4",
+    "thumbnail_file": "thumb_ep40_20261229_212404.jpg",
+    "metadata_file": "metadata_ep40_20261229_212404.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/33-7KbcYpVo"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
