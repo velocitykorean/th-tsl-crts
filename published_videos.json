@@ -570,5 +570,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/2D5k4nunvSk"
+  },
+  {
+    "episode": 39,
+    "topic": "Tesla’s 1893 Chicago Demonstrations: Magnified Electrical Effects",
+    "dialogue_hash": "323ef3d300837b279f9da5e71cd0dd3883cc2a26335c71ff23633c86968069bf",
+    "date": "2026-12-29T00:04:16.490384",
+    "duration_sec": 522.55,
+    "duration_min": 8.71,
+    "video_file": "tesla_ep39_20261228_235025.mp4",
+    "thumbnail_file": "thumb_ep39_20261228_235025.jpg",
+    "metadata_file": "metadata_ep39_20261228_235025.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/v_Pc66S8mvk"
   }
 ]
