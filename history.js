@@ -603,6 +603,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/33-7KbcYpVo"
+  },
+  {
+    "episode": 41,
+    "topic": "Tesla’s 1900 Long-Distance Wireless: Receivers and Demodulation",
+    "dialogue_hash": "95695e095030a2bd1b583f1279e5f6424769259caef7204e391b15ba405bb2d5",
+    "date": "2026-12-30T21:01:40.312845",
+    "duration_sec": 530.77,
+    "duration_min": 8.85,
+    "video_file": "tesla_ep41_20261230_204750.mp4",
+    "thumbnail_file": "thumb_ep41_20261230_204750.jpg",
+    "metadata_file": "metadata_ep41_20261230_204750.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/ujFTFOOQrQY"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
