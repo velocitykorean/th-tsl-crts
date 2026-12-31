@@ -619,6 +619,22 @@ const PODCAST_HISTORY = [
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/ujFTFOOQrQY"
+  },
+  {
+    "episode": 42,
+    "topic": "Tesla’s 1896 Cup-and-Ball Motor: Magnetic Separation Without Contact",
+    "dialogue_hash": "03723b41f2628d2f90de4dff284189e182b9275064d4de3e75b4ecd82a63851e",
+    "date": "2026-12-31T21:17:15.289763",
+    "duration_sec": 517.33,
+    "duration_min": 8.62,
+    "video_file": "tesla_ep42_20261231_205637.mp4",
+    "thumbnail_file": "thumb_ep42_20261231_205637.jpg",
+    "metadata_file": "metadata_ep42_20261231_205637.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/5BVo0YS2kiQ"
   }
 ];
 if (typeof module !== 'undefined' && module.exports) { module.exports = PODCAST_HISTORY; }
