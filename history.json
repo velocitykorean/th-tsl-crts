@@ -634,5 +634,21 @@
     "youtube_status": "uploaded",
     "facebook_status": "skipped",
     "youtube_url": "https://youtu.be/5BVo0YS2kiQ"
+  },
+  {
+    "episode": 43,
+    "topic": "Tesla’s Roentgen Ray Experiments: High-Frequency X-Ray Tubes",
+    "dialogue_hash": "e18661e03f9e8822f8deaa93d3ebbae7177e6f088c5222afe953dac138714244",
+    "date": "2027-01-01T21:43:06.860809",
+    "duration_sec": 558.9,
+    "duration_min": 9.32,
+    "video_file": "tesla_ep43_20270101_212111.mp4",
+    "thumbnail_file": "thumb_ep43_20270101_212111.jpg",
+    "metadata_file": "metadata_ep43_20270101_212111.json",
+    "channel": "THE TESLA CURRENTS",
+    "handle": "@TheTeslaCurrents",
+    "youtube_status": "uploaded",
+    "facebook_status": "skipped",
+    "youtube_url": "https://youtu.be/zeG5PjJFOgU"
   }
 ]
